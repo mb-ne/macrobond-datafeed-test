@@ -1,0 +1,44 @@
+{
+  "name": "macrobond-datafeed",
+  "version": "0.0.0",
+  "description": "Writes and runs Python code that gets Macrobond data with the public macrobond-data-api package.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Macrobond Data Feed",
+    "shortDescription": "Writes and runs Python code that gets Macrobond data with the public macrobond-data-api package.",
+    "longDescription": "Write Python scripts and notebooks that search, download, align and chart Macrobond series with the public macrobond-data-api package, using your own Macrobond API account.",
+    "developerName": "Macrobond Financial AB",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://www.macrobond.com",
+    "privacyPolicyURL": "https://www.macrobond.com/privacy-policy",
+    "termsOfServiceURL": "https://www.macrobond.com/terms-and-conditions",
+    "brandColor": "#0700FF",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Write a Python script that downloads US and euro area CPI into pandas.",
+      "Write Python that charts Swedish GDP growth since 2000.",
+      "Write a script that keeps a list of Macrobond series up to date every night."
+    ]
+  },
+  "author": {
+    "name": "Macrobond Financial AB",
+    "email": "support@macrobond.com",
+    "url": "https://www.macrobond.com"
+  },
+  "homepage": "https://www.macrobond.com",
+  "repository": "https://github.com/macrobond-platform/macrobond-plugins",
+  "license": "LicenseRef-Macrobond-Proprietary",
+  "keywords": [
+    "macrobond",
+    "macrobond-datafeed",
+    "python",
+    "pandas",
+    "economic-data",
+    "time-series",
+    "developer-tools"
+  ]
+}

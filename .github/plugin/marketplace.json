@@ -1,0 +1,16 @@
+{
+  "name": "macrobond-datafeed-test",
+  "owner": {
+    "name": "Macrobond Financial AB",
+    "email": "support@macrobond.com"
+  },
+  "metadata": {
+    "description": "Macrobond plugins for GitHub Copilot CLI."
+  },
+  "plugins": [
+    {
+      "name": "macrobond-datafeed",
+      "source": "./plugins/macrobond-datafeed/packages/copilot"
+    }
+  ]
+}

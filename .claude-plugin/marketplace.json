@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "macrobond-datafeed-test",
+  "description": "Macrobond plugins for Claude Code.",
+  "owner": {
+    "name": "Macrobond Financial AB",
+    "email": "support@macrobond.com"
+  },
+  "plugins": [
+    {
+      "name": "macrobond-datafeed",
+      "source": "./plugins/macrobond-datafeed/packages/claude"
+    }
+  ]
+}

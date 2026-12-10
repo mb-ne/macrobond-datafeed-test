@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "macrobond-datafeed",
+  "displayName": "Macrobond Data Feed",
+  "version": "0.0.0",
+  "description": "Writes and runs Python code that gets Macrobond data with the public macrobond-data-api package.",
+  "author": {
+    "name": "Macrobond Financial AB",
+    "email": "support@macrobond.com",
+    "url": "https://www.macrobond.com"
+  },
+  "homepage": "https://www.macrobond.com",
+  "repository": "https://github.com/macrobond-platform/macrobond-plugins",
+  "license": "LicenseRef-Macrobond-Proprietary",
+  "keywords": [
+    "macrobond",
+    "macrobond-datafeed",
+    "python",
+    "pandas",
+    "economic-data",
+    "time-series",
+    "developer-tools"
+  ]
+}

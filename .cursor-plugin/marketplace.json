@@ -1,0 +1,17 @@
+{
+  "name": "macrobond-datafeed-test",
+  "owner": {
+    "name": "Macrobond Financial AB",
+    "email": "support@macrobond.com"
+  },
+  "metadata": {
+    "description": "Macrobond plugins for Cursor."
+  },
+  "plugins": [
+    {
+      "name": "macrobond-datafeed",
+      "source": "./plugins/macrobond-datafeed/packages/cursor",
+      "description": "Writes and runs Python code that gets Macrobond data with the public macrobond-data-api package."
+    }
+  ]
+}
