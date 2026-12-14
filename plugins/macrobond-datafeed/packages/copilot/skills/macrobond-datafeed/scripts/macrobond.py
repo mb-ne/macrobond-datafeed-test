@@ -1,12 +1,13 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["macrobond-data-api>=3.0.4,<3.1"]
+# dependencies = ["requests>=2.32.5", "keyring>=25.6.0", "ijson>=3.3.0"]
 # ///
 # Looks up Macrobond data through the Web API and prints JSON. Credentials come from
 # MACROBOND_CLIENT_ID and MACROBOND_CLIENT_SECRET, else from the keyring. The access token
 # (never the secret) is cached in the user's cache folder until it expires, so runs reuse one
-# login. The SDK keeps its token only in memory, so the cache reaches into its private
-# _AuthClient; that is why the SDK version is pinned to 3.0.x.
+# login. ../sdk/ holds macrobond-data-api 3.0.4 unmodified from its PyPI wheel; the dependencies
+# above are its own. The token cache reaches into the SDK's private _AuthClient, so check it
+# when replacing sdk/macrobond_data_api with a newer wheel's.
 
 import argparse
 import csv
@@ -16,6 +17,8 @@ import os
 import runpy
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "sdk"))
 
 from macrobond_data_api.web import AuthInvalidCredentialsException, AuthTooManyRequestsException, WebClient
 from macrobond_data_api.web.web_client import KeyringException

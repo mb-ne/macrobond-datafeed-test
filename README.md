@@ -1,6 +1,6 @@
 # Macrobond Data Feed (test build)
 
-A test build of the **Macrobond Data Feed** plugin, built from commit `929b7f76`.
+A test build of the **Macrobond Data Feed** plugin, built from commit `4020bf62`.
 It is not a release; the version stays `0.0.0`.
 
 The plugin holds only a skill, with no MCP service. It helps the assistant write Python code that gets
@@ -27,7 +27,7 @@ python -m pip install macrobond-data-api
 python -c "from macrobond_data_api.util import save_credentials_to_keyring; save_credentials_to_keyring()"
 ```
 
-Looking up data needs a local shell and [uv](https://docs.astral.sh/uv/), or the package installed.
+Looking up data needs a local shell. The plugin bundles the SDK; [uv](https://docs.astral.sh/uv/) installs its dependencies on first use, or run `python -m pip install requests keyring ijson`.
 
 ## Licence
 

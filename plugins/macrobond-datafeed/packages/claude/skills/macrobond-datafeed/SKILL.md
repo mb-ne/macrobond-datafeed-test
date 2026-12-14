@@ -20,9 +20,14 @@ data or an answer rather than code, see [Looking up data](#looking-up-data).
 exception, checked against the v3.0.4 source. The library's docs site and Macrobond's help
 pages are older in places; when they differ, library.md is right.
 [references/examples.md](references/examples.md) lists Macrobond's public example notebooks
-by task.
+by task. [sdk/macrobond_data_api/](sdk/macrobond_data_api/) is the SDK
+itself, version 3.0.4 unmodified: read it when you need the exact code behind a call, such as
+a default, an argument's type or which exception it raises. Web calls are in `web/`, result
+types in `common/types/`.
 
 ## Install
+
+Code the user keeps installs the SDK from PyPI; never import it from this skill's folder.
 
 ```console
 python -m pip install macrobond-data-api          # pandas is optional: add it for to_pd_* methods
@@ -56,8 +61,9 @@ python -m pip install "macrobond-data-api[extra]" # pandas, matplotlib, statsmod
 
 When the user wants data rather than code ("find US GDP", "what was Swedish CPI last
 month?"), run the bundled script [scripts/macrobond.py](scripts/macrobond.py) instead of writing
-new code. Run it with `uv run <this skill's folder>/scripts/macrobond.py <command>`; uv installs
-the SDK on first use. Without uv, install the SDK and run it with `python`. Each command prints
+new code. Run it with `uv run <this skill's folder>/scripts/macrobond.py <command>`. It uses the
+bundled SDK; uv installs the SDK's dependencies (`requests`, `keyring`, `ijson`) on first use.
+Without uv, `python -m pip install requests keyring ijson` and run it with `python`. Each command prints
 one JSON object; a failure prints `{"error": "..."}` and exits with 1.
 
 | To | Command |
@@ -66,7 +72,7 @@ one JSON object; a failure prints `{"error": "..."}` and exits with 1.
 | Fetch values | `series usgdp secpi` prints description, frequency, unit, first and last date and the last 12 observations (`--tail N`); `--csv out.csv` writes every observation as name, date, value |
 | Fetch metadata only | `entity usgdp` |
 | List valid filter values | `values Region` |
-| Anything else | Write a Python file that uses `api`, an open `WebApi`, and run `run that_file.py` |
+| Anything else | Write a Python file that uses `api`, an open `WebApi`, and run `run that_file.py`; it can import `macrobond_data_api` (the bundled copy) |
 | Forget the cached token | `logout` |
 
 - Search when the user names a concept rather than a series. Repeat `--filter` for several
